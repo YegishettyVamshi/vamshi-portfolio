@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vamshi Krishna Yegishetty | Data Engineer — Lakehouse &amp; Streaming Specialist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="data-grid-bg antialiased selection:bg-sky-100 selection:text-slate-900">
+
+  <!-- Flowing Data Symbols, Letters & Regex Background Canvas -->
+  <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white font-mono font-bold text-sm group-hover:bg-sky-700 transition-colors">
+          VK
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight block leading-none">Vamshi Krishna</span>
+          <span class="font-mono text-[11px] text-sky-700 tracking-wider">DATA.ENGINEER</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#architecture" class="hover:text-slate-900 transition-colors">Medallion Lab</a>
+        <a href="#projects" class="hover:text-slate-900 transition-colors">Pipelines &amp; Projects</a>
+        <a href="#experience" class="hover:text-slate-900 transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-slate-900 transition-colors">Stack &amp; Certs</a>
+        <a href="#contact" class="hover:text-slate-900 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="toggle-resume-view-btn" type="button"
+          class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono font-medium text-slate-800 transition-colors">
+          Resume View
+        </button>
+        <button id="open-schema-guide-btn" type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-slate-300 text-xs font-mono text-slate-600 transition-colors"
+          title="See how modular components work">
+          <span>{ }</span>
+          <span>Config</span>
+        </button>
+        <a href="#contact"
+          class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors">
+          Hire / Connect
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- PORTFOLIO VIEW                                                          -->
+  <!-- ======================================================================= -->
+  <div id="portfolio-view">
+    <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 space-y-24">
+
+      <!-- 1. HERO SECTION + LIVE TELEMETRY MONITOR -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-mono shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-sky-600 live-dot"></span>
+            <span>PRODUCTION SLA: HEALTHY • HYDERABAD, INDIA</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+            Vamshi Krishna <br />
+            <span class="text-sky-700">Yegishetty</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-slate-700">
+            Data Engineer • Lakehouse Architect • Spark &amp; Cloud ETL Specialist
+          </p>
+
+          <p class="text-slate-600 text-base leading-relaxed max-w-2xl">
+            Data Engineer with <strong class="text-slate-900">2 years of experience</strong> building, tuning, and monitoring production ETL/ELT pipelines for enterprise retail data (<strong class="text-slate-900">100GB+ daily</strong> across heterogeneous sources). Databricks &amp; Apache Spark Certified. Focused on metadata-driven frameworks, idempotent Delta Lake pipelines, and sub-SLA reliability.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects"
+              class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors shadow-sm">
+              Explore Data Pipelines
+            </a>
+            <a href="#architecture"
+              class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm transition-colors">
+              Inspect Medallion Lab
+            </a>
+            <button id="hero-resume-btn" type="button"
+              class="px-5 py-3 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 text-sky-900 font-semibold text-sm transition-colors">
+              Printable Resume ⎙
+            </button>
+            <button id="copy-email-hero" type="button"
+              class="px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-mono text-xs flex items-center gap-2 transition-colors">
+              <span>yegishettyvamshi@gmail.com</span>
+              <span class="text-sky-700">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Simulated Pipeline Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 pipeline-flow-line"></div>
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3.5 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                <span class="ml-1.5 font-mono text-xs text-slate-500">lakehouse_telemetry_stream.py</span>
+              </div>
+              <span class="font-mono text-[11px] accent-pill px-2 py-0.5 rounded">
+                LIVE STREAM
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-mono text-slate-500 uppercase">Batch Ingestion</div>
+                <div class="text-xl font-bold text-slate-900 mt-0.5 flex items-baseline gap-1.5">
+                  <span id="live-throughput">104.8</span>
+                  <span class="text-xs font-mono text-sky-700">GB/day</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-mono text-slate-500 uppercase">Event Hubs Stream</div>
+                <div class="text-xl font-bold text-slate-900 mt-0.5 flex items-baseline gap-1.5">
+                  <span id="live-events">128</span>
+                  <span class="text-xs font-mono text-sky-700">events/sec</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 font-mono text-xs space-y-2 border border-slate-200 text-slate-700">
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>[DELTA MERGE ENGINE]</span>
+                <span class="text-sky-700 font-semibold">IDEMPOTENT OK</span>
+              </div>
+              <p class="text-slate-900 font-medium">› bronze.uber_events → silver.trips_cleansed</p>
+              <p class="text-slate-500">› Watermark: 10m late-arrival | Dedup: trip_id</p>
+              <p class="text-slate-800">› gold.write_to_gold(batch_id="2026_12_13")</p>
+              <div class="pt-1.5 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                <span class="text-slate-500">SLA Runtime Gain:</span>
+                <span class="text-slate-900 font-semibold">-30.0% across 12 ETL jobs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPACT METRICS BAR -->
+      <section id="metrics-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+      <!-- 2. INTERACTIVE MEDALLION ARCHITECTURE LAB + LIVE QUERY PLAYGROUND -->
+      <section id="architecture" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Interactive Blueprint &amp; Sandbox</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Lakehouse Medallion Architecture Lab</h2>
+            <p class="text-slate-600 text-sm mt-1 max-w-2xl">
+              Inspect each Medallion stage or open the <strong class="text-slate-900">SQL / PySpark Live Query Playground</strong> to test my Formula 1 <code class="font-mono text-xs text-sky-700">RANK() OVER</code> Spark SQL view and <code class="font-mono text-xs text-sky-700">write_to_gold</code> Delta MERGE logic.
+            </p>
+          </div>
+          <button id="jump-playground-btn" type="button"
+            class="self-start md:self-auto font-mono text-xs px-3.5 py-2 rounded-lg accent-pill hover:bg-sky-100/80 transition-colors">
+            ▶ Open Live Query Playground
+          </button>
+        </div>
+
+        <!-- 5-Tab Selector (4 Stages + Live Query Playground) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="medallion-tabs"></div>
+
+        <!-- Panel A: Medallion Stage Detail & Code -->
+        <div id="medallion-stage-panel" class="clean-card rounded-2xl p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4" id="medallion-details"></div>
+          <div class="lg:col-span-7 code-surface rounded-xl overflow-hidden">
+            <div class="code-header flex items-center justify-between px-4 py-2.5">
+              <span id="medallion-code-filename" class="font-mono text-xs text-slate-700 font-medium">write_to_gold.py</span>
+              <button id="copy-medallion-code" type="button"
+                class="text-xs font-mono text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded bg-white border border-slate-200 transition-colors">
+                Copy Snippet
+              </button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono text-slate-800 overflow-x-auto leading-relaxed"><code id="medallion-code-block"></code></pre>
+          </div>
+        </div>
+
+        <!-- Panel B: Interactive SQL / PySpark Live Query Playground -->
+        <div id="medallion-playground-panel" class="hidden clean-card rounded-2xl p-6"></div>
+      </section>
+
+      <!-- 3. REUSABLE COMPONENT-DRIVEN PROJECTS SECTION -->
+      <section id="projects" class="space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Production &amp; Case Studies</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Data Engineering Projects</h2>
+            <p class="text-slate-600 text-sm mt-1">
+              Rendered via custom <code class="text-sky-700 font-mono text-xs">&lt;project-card&gt;</code> Web Components with GitHub repository and live architecture diagram links.
+            </p>
+          </div>
+
+          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 4. EXPERIENCE TIMELINE (<experience-item> Web Components) -->
+      <section id="experience" class="space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Career Track</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Professional Experience</h2>
+        </div>
+
+        <div id="experience-list" class="space-y-6"></div>
+      </section>
+
+      <!-- 5. TECHNICAL SKILLS MATRIX & CERTIFICATIONS -->
+      <section id="skills" class="space-y-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Core Capabilities</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Technical Stack &amp; Certifications</h2>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="space-y-4 pt-2">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="text-sky-700">★</span> Verified Industry Certifications
+          </h3>
+          <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 6. EDUCATION & CONTACT SECTION -->
+      <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+        <div class="lg:col-span-5 clean-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Academic Background</span>
+            <h3 class="text-2xl font-bold text-slate-900">Education</h3>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-slate-900">B.Tech, Computer Science</h4>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded accent-pill shrink-0">
+                  2020 – 2024
+                </span>
+              </div>
+              <p class="text-sm text-slate-600">Mahatma Gandhi Institute of Technology</p>
+              <p class="font-mono text-xs text-slate-800 pt-1">CGPA: 7.80 / 10</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-200 space-y-3">
+            <div class="text-xs font-mono uppercase text-slate-400">Direct Coordinates</div>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-center justify-between">
+                <span>Hyderabad, India</span>
+                <span class="text-slate-400 font-mono text-xs">IST (UTC+5:30)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>+91 8919403214</span>
+                <button type="button" data-copy="+91 8919403214" class="copy-trigger text-xs font-mono text-sky-700 hover:underline">Copy</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>yegishettyvamshi@gmail.com</span>
+                <button type="button" data-copy="yegishettyvamshi@gmail.com" class="copy-trigger text-xs font-mono text-sky-700 hover:underline">Copy</button>
+              </div>
+              <div class="pt-2">
+                <a href="https://www.linkedin.com/in/vamshi-krishna-yegishetty-12616b239" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sky-700 hover:text-sky-900 font-medium text-sm">
+                  <span>LinkedIn Profile</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 clean-card rounded-2xl p-6 sm:p-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Initiate Handshake</span>
+          <h3 class="text-2xl font-bold text-slate-900 mt-1">Let's Discuss Data Engineering Roles</h3>
+          <p class="text-slate-600 text-sm mt-1 mb-6">
+            Looking for a Data Engineer experienced in PySpark, Databricks, Azure/AWS, and high-volume ETL optimization? Send a direct message below.
+          </p>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono text-slate-500 mb-1.5">YOUR NAME</label>
+                <input id="sender-name" type="text" required placeholder="Recruiter / Hiring Manager"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-sky-600" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono text-slate-500 mb-1.5">YOUR EMAIL</label>
+                <input id="sender-email" type="email" required placeholder="name@company.com"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-sky-600" />
+              </div>
+            </div>
+            <div>
+              <label for="sender-message" class="block text-xs font-mono text-slate-500 mb-1.5">MESSAGE / ROLE DETAILS</label>
+              <textarea id="sender-message" rows="4" required
+                placeholder="Hi Vamshi, we'd love to discuss a Data Engineer role working with Databricks and PySpark..."
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-sky-600"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <span class="text-xs text-slate-400 font-mono">Opens pre-filled mail client</span>
+              <button type="submit"
+                class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                Send Message →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- DOWNLOADABLE / PRINTABLE RESUME VIEW (TOGGLEABLE)                       -->
+  <!-- ======================================================================= -->
+  <section id="resume-view" class="hidden relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div id="resume-toolbar" class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <button id="back-to-portfolio-btn" type="button"
+        class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono font-semibold text-slate-800">
+        ← Back to Interactive Portfolio
+      </button>
+      <div class="flex items-center gap-2.5">
+        <button id="download-resume-txt-btn" type="button"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono font-semibold text-slate-800">
+          Download .TXT
+        </button>
+        <button id="print-resume-btn" type="button"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-mono font-semibold">
+          Print / Save as PDF ⎙
+        </button>
+      </div>
+    </div>
+
+    <article id="resume-sheet-content" class="resume-sheet rounded-2xl p-6 sm:p-10"></article>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-200 bg-white/80 py-8 text-center text-xs text-slate-500 font-mono">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 Vamshi Krishna Yegishetty • Modular Web Components &amp; Vanilla JS</span>
+      <span class="text-slate-600">Medallion Architecture • Spark • Delta Lake • Cloud ETL</span>
+    </div>
+  </footer>
+
+  <!-- PROJECT DEEP-DIVE MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div id="modal-badges" class="flex flex-wrap gap-2 mb-2"></div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900"></h3>
+        </div>
+        <button id="close-project-modal" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-mono">
+          ✕
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-5 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- LIVE ARCHITECTURE DIAGRAM MODAL -->
+  <div id="diagram-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-700">Live Architecture Topology</span>
+          <h3 id="diagram-modal-title" class="text-xl font-bold text-slate-900 mt-0.5"></h3>
+        </div>
+        <button id="close-diagram-modal" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-mono">
+          ✕
+        </button>
+      </div>
+
+      <div id="diagram-modal-flow" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-700"></div>
+
+      <div id="diagram-modal-nodes" class="flex flex-col md:flex-row items-stretch gap-3"></div>
+
+      <div class="flex justify-end pt-3 border-t border-slate-200">
+        <a id="diagram-modal-github" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold">
+          View Pipeline Code on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVELOPER EXTENSIBILITY GUIDE MODAL -->
+  <div id="schema-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-lg font-bold text-slate-900 font-mono">{ } Modular Web Component Architecture</h3>
+        <button id="close-schema-modal" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono">✕</button>
+      </div>
+      <p class="text-sm text-slate-600">
+        Portfolio content is centralized in <code class="text-sky-700 font-mono">js/data.js</code> (<code class="text-slate-900 font-mono">PORTFOLIO_DATA</code>) and rendered via custom Web Components in <code class="text-sky-700 font-mono">js/components.js</code> (<code class="font-mono">&lt;project-card&gt;</code>, <code class="font-mono">&lt;experience-item&gt;</code>, <code class="font-mono">&lt;skill-group&gt;</code>, <code class="font-mono">&lt;cert-badge&gt;</code>).
+      </p>
+      <pre class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 overflow-x-auto"><code>vamshi-portfolio/
+├── index.html          # Semantic layout &amp; Printable Resume shell
+├── css/theme.css       # Clean white theme, grid &amp; @media print rules
+└── js/
+    ├── data.js         # Centralized PORTFOLIO_DATA config
+    └── components.js   # Web Components, Playground &amp; Regex Canvas</code></pre>
+    </div>
+  </div>
+
+  <!-- Modular Data & Components -->
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>
